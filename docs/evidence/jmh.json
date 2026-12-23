@@ -1,0 +1,112 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.localvault.bench.ChunkBench.chunk",
+        "mode" : "thrpt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvmArgs" : [
+            "-Xmx512m"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "profile" : "FIXED"
+        },
+        "primaryMetric" : {
+            "score" : 1208.9547181141584,
+            "scoreError" : 543.3970801987547,
+            "scoreConfidence" : [
+                665.5576379154037,
+                1752.3517983129132
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1131.6130885124007,
+                "50.0" : 1137.937166686315,
+                "90.0" : 1458.7902155027675,
+                "95.0" : 1458.7902155027675,
+                "99.0" : 1458.7902155027675,
+                "99.9" : 1458.7902155027675,
+                "99.99" : 1458.7902155027675,
+                "99.999" : 1458.7902155027675,
+                "99.9999" : 1458.7902155027675,
+                "100.0" : 1458.7902155027675
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1135.1297418853428,
+                    1137.937166686315,
+                    1131.6130885124007,
+                    1181.303377983965,
+                    1458.7902155027675
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.localvault.bench.ChunkBench.chunk",
+        "mode" : "thrpt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvmArgs" : [
+            "-Xmx512m"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "profile" : "CDC"
+        },
+        "primaryMetric" : {
+            "score" : 842.5057130724529,
+            "scoreError" : 62.574662959878886,
+            "scoreConfidence" : [
+                779.931050112574,
+                905.0803760323317
+            ],
+            "scorePercentiles" : {
+                "0.0" : 822.1090704907481,
+                "50.0" : 851.5339231433767,
+                "90.0" : 858.3887083300875,
+                "95.0" : 858.3887083300875,
+                "99.0" : 858.3887083300875,
+                "99.9" : 858.3887083300875,
+                "99.99" : 858.3887083300875,
+                "99.999" : 858.3887083300875,
+                "99.9999" : 858.3887083300875,
+                "100.0" : 858.3887083300875
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    828.0764232029201,
+                    822.1090704907481,
+                    858.3887083300875,
+                    852.4204401951317,
+                    851.5339231433767
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+
