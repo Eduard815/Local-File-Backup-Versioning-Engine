@@ -38,14 +38,16 @@ On Linux use `export VAULT_DATA='<catalog path>'`. The default catalog is under 
 
 ## Reproduce a selective restore
 
-The UI is in Romanian. The labels below match the application.
+Use the paths printed by `Demo.java` to restore one file from the first of two snapshots.
 
-1. Open [127.0.0.1:8787](http://127.0.0.1:8787/) and use the one-time **Local Vault bootstrap code** from the Java console. Keep the console private.
-2. Enter the empty vault path from the demo and choose a separate vault password of at least eight characters. Click **Creează depozitul**.
-3. In **Planuri**, enter a plan name and the generated source path. Click **Salvează planul** and **Pornește backup**. Wait for **SUCCEEDED**.
-4. Edit only the generated `source/raport.txt` and run the plan again. Under **Snapshoturi**, choose the older version, click **Arată fișierele** and compare it with the newer one. The report should show **MODIFIED_CONTENT**.
-5. Check only `raport.txt`. Under **Restaurare**, enter the new destination printed by the demo. Preview, confirm and compare the restored file's SHA-256 with the original entry in `SHA256SUMS`. In PowerShell use `Get-FileHash -Algorithm SHA256 -LiteralPath '<restored report path>'`.
-6. Under **Întreținere**, run **Verifică depozitul**. Stop the application with Ctrl+C. A restart requires unlocking the vault again.
+1. Open [127.0.0.1:8787](http://127.0.0.1:8787/) and sign in with the one-time **Local Vault bootstrap code** from the Java console. Keep the code private.
+2. Create a vault using the empty directory listed under **Vault**. Choose a separate password of at least eight characters.
+3. Open the backup plans page (second menu item). Name the plan, enter the **Source** path, save the plan and run it. Wait for **SUCCEEDED**.
+4. Change only the file listed under **Edit after first backup**. Run the same plan again and wait for **SUCCEEDED**.
+5. Open the snapshots page (fourth menu item). Select the older snapshot, list its files and compare it with the newer snapshot. The edited file should show **MODIFIED_CONTENT**.
+6. Select only that file in the older snapshot. Open the restore page (fifth menu item), enter the **Restore to** path, preview the restore and confirm it.
+7. Check that the destination contains only the selected file. Run `Get-FileHash -Algorithm SHA256 -LiteralPath '<restored file path>'` in PowerShell. The hash should match the file's original entry in `SHA256SUMS`.
+8. Open the maintenance page (sixth menu item) and verify the vault. When verification finishes, stop the application with Ctrl+C. Unlock the vault again after each restart.
 
 ## Architecture
 
@@ -90,9 +92,3 @@ npm run e2e
 ```
 
 Alternatively, set `BROWSER_EXE` to a local Chromium-based browser. [Playwright](web/e2e/console.spec.ts) starts the JAR on a random loopback port with temporary catalogs. It interrupts a progress stream, checks reconnection and verifies the restored bytes. The browser workflow and authenticated API requests together check for a successful response from each of the 34 operations in the OpenAPI definition. Negative cases include missing credentials, invalid CSRF and cleanup of a damaged vault.
-
-## Scope and evidence
-
-This is a single-user portfolio project. It scans files while they may be changing and cannot guarantee a simultaneous snapshot of an active database. Keep independent copies of important data. The storage format has not undergone an external security audit.
-
-[Validation matrix](TEST_MATRIX.md) · [Measured results](BENCHMARKS.md) · [Architecture decisions](docs/ADRs.md) · [Storage format](docs/format-v1.md) · [Recovery guide](docs/runbook.md) · [Security](SECURITY.md) · [Limits](LIMITATIONS.md) · [Technical specification](SPEC.md)
