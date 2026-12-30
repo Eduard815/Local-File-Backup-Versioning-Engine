@@ -1,0 +1,11 @@
+point,exitCode,before,committedAfterRestart,orphanBytesBeforePrune,orphanBytesAfterPrune,verifiedRestores
+.blob:temp,73,1,1,0,0,1
+.blob:validated,73,1,1,0,0,1
+.blob:renamed,73,1,1,152,0,1
+.blob:directory,73,1,1,154,0,1
+.manifest:temp,73,1,1,153,0,1
+.manifest:validated,73,1,1,158,0,1
+.manifest:renamed,73,1,2,0,0,2
+.manifest:directory,73,2,3,0,0,3
+gc:before-delete,73,3,3,687,0,3
+gc:after-delete,73,3,3,458,0,3
